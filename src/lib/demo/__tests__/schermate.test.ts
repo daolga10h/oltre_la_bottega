@@ -1,8 +1,8 @@
 import { SCHERMATE_RU } from "../schermate"
 
 describe("schermate per la presentazione in russo", () => {
-  it("sono sei, nell'ordine previsto dal design", () => {
-    expect(SCHERMATE_RU.map((s) => s.id)).toEqual(["oggi", "nuovo-ordine", "bacheca", "avvisa", "foglio", "cliente"])
+  it("sono sette, nell'ordine previsto dal design (l'ultima solo nel livello completo)", () => {
+    expect(SCHERMATE_RU.map((s) => s.id)).toEqual(["oggi", "nuovo-ordine", "bacheca", "avvisa", "foglio", "cliente", "da-incassare"])
   })
 
   it("ogni didascalia è non vuota, in cirillico e non più lunga di 95 caratteri", () => {

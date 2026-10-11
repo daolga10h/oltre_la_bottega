@@ -117,7 +117,8 @@ function costruisci(oggi: Date, s: Specifica): DemoOrder {
   ]
   const { cosaOrdinato, prezzo } = computeOrderSummary(items)
   const consegnato = s.status === "consegnato"
-  const acconto = consegnato ? prezzo : s.acconto ?? 0
+  // I consegnati sono pagati per intero, salvo un acconto esplicito (saldo ancora da incassare).
+  const acconto = s.acconto ?? (consegnato ? prezzo : 0)
   const dataOrdine = giorno(oggi, s.ordine)
   const dataConsegnato = consegnato && s.consegnato !== undefined ? giorno(oggi, s.consegnato) : null
   const creato = nonFuturo(oggi, `${dataOrdine}T09:00:00Z`)
@@ -198,8 +199,8 @@ export function buildDemoData(oggi: Date): DemoData {
     { cliente: C.luca, articolo: "Targa studio", quantita: 1, prezzoUnitario: 30, status: "consegnato", ordine: -22, consegna: -18, consegnato: -18 },
     { cliente: C.luca, articolo: "Timbro medico", quantita: 1, prezzoUnitario: 26, status: "da_fare", ordine: -1, consegna: 4, acconto: 10 },
     // Storico di altri clienti
-    { cliente: C.giulia, articolo: "Portachiavi", quantita: 5, prezzoUnitario: 3.5, status: "consegnato", ordine: -30, consegna: -25, consegnato: -25 },
-    { cliente: C.officina, articolo: "Etichette inventario", quantita: 1, prezzoUnitario: 60, status: "consegnato", ordine: -15, consegna: -12, consegnato: -12 },
+    { cliente: C.giulia, articolo: "Portachiavi", quantita: 5, prezzoUnitario: 3.5, status: "consegnato", ordine: -30, consegna: -25, consegnato: -25, acconto: 5 },
+    { cliente: C.officina, articolo: "Etichette inventario", quantita: 1, prezzoUnitario: 60, status: "consegnato", ordine: -15, consegna: -12, consegnato: -12, acconto: 30 },
   ]
 
   const reminders: DemoReminder[] = [

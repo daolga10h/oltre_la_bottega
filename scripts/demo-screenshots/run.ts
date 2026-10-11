@@ -1,5 +1,7 @@
 // Schermate della demo con didascalia in russo, per la presentazione.
-// Uso: npm run demo:screenshots   (app in italiano, solo le scritte sono in russo)
+// Uso: npm run demo:screenshots             (le sei schermate del livello base)
+//      npm run demo:screenshots:pagamenti   (solo "Da incassare": serve il livello completo)
+// L'app resta in italiano, i testi sono tradotti nella pagina ripresa.
 // Design: docs/superpowers/specs/2026-10-11-presentazione-russa-design.md
 import type { ChildProcess } from "node:child_process"
 import { mkdirSync } from "node:fs"
@@ -29,8 +31,14 @@ import {
 
 const CARTELLA_IMG = path.join(radice, "presentazione-img")
 
-/** Il cursore finto del video non deve comparire nelle immagini. */
-const NASCONDI_CURSORE = "#__demo-cursore { display: none !important; }"
+/** Solo "Da incassare" (livello completo, nel base la pagina non esiste). */
+const SOLO_PAGAMENTI = process.argv.includes("--pagamenti")
+
+/**
+ * Il cursore finto del video non deve comparire nelle immagini; nel livello
+ * completo si nasconde anche il pulsante flottante della calcolatrice.
+ */
+const NASCONDI_CURSORE = "#__demo-cursore, div.fixed.left-4.z-50 { display: none !important; }"
 
 async function scatta(page: Page, id: SchermataId): Promise<void> {
   const schermata = SCHERMATE_RU.find((s) => s.id === id)
@@ -47,6 +55,13 @@ async function scatta(page: Page, id: SchermataId): Promise<void> {
 async function vai(page: Page, percorso: string): Promise<void> {
   await didascalia(page, null)
   await page.goto(percorso)
+}
+
+async function scattaPagamenti(page: Page): Promise<void> {
+  await vai(page, "/pagamenti")
+  await page.locator("table").waitFor()
+  await attendi(1000)
+  await scatta(page, "da-incassare")
 }
 
 async function scattaTutte(page: Page): Promise<void> {
@@ -125,7 +140,7 @@ async function main() {
   let server: ChildProcess | null = null
   let browser: Awaited<ReturnType<typeof chromium.launch>> | null = null
   try {
-    const env = ambienteApp(demo)
+    const env = ambienteApp(demo, SOLO_PAGAMENTI ? "completo" : "base")
     costruisciApp(env)
     server = await avviaServer(env)
 
@@ -144,7 +159,8 @@ async function main() {
     await context.addInitScript(traduttoreScript())
     await context.addInitScript(OVERLAY_SCRIPT)
     const page = await context.newPage()
-    await scattaTutte(page)
+    if (SOLO_PAGAMENTI) await scattaPagamenti(page)
+    else await scattaTutte(page)
     await context.close()
 
     console.log(`\nSchermate pronte in ${CARTELLA_IMG}`)

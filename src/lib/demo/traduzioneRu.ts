@@ -163,6 +163,18 @@ export const DIZIONARIO_RU: Record<string, string> = {
   "Storico ordini": "История заказов",
   "Consegna:": "Выдача:",
 
+  // pagina "Da incassare" (livello completo)
+  "Da incassare": "К оплате",
+  "Riepilogo": "Сводка",
+  "In attesa di pagamento": "Ожидают оплаты",
+  "Data consegnato": "Дата выдачи",
+  "Saldo da incassare": "Остаток к оплате",
+  "Azioni": "Действия",
+  "Chiedi su WhatsApp": "Напомнить в WhatsApp",
+  "Chiedi via email": "Напомнить по e-mail",
+  "Portachiavi": "Брелоки",
+  "Etichette inventario": "Инвентарные этикетки",
+
   // promemoria
   "Pagare la bolletta della luce": "Оплатить счёт за электричество",
   "Ordinare il cartoncino dal fornitore": "Заказать картон у поставщика",

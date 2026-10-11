@@ -8,13 +8,14 @@ Esegui i comandi dalla cartella del progetto (`D:\Documenti\Projects\oltre_la_bo
 |---|---|---|
 | Video con didascalie in russo | `npm run demo:video:ru` | `video\oltre-la-bottega-demo-ru.mp4` |
 | Sei schermate con scritte in russo | `npm run demo:screenshots` | cartella `presentazione-img\` |
+| Pagina «К оплате» (pagamenti da riscuotere, solo livello completo) | `npm run demo:screenshots:pagamenti` | `presentazione-img-da-incassare.png` |
 | PDF della presentazione | `npm run presentazione:pdf` | `docs\presentazione-commerciale-ru.pdf` |
 
 Ordine: prima le schermate, poi il PDF (il PDF le usa). Il video è indipendente. Se il video non parte perché manca `ffmpeg`, scrivi una volta `npm install --no-save ffmpeg-static`.
 
 La presentazione si può anche aprire direttamente: `docs\presentazione-commerciale-ru.html` (frecce o spazio per sfogliare). Mostra le immagini da `presentazione-img\`, quindi servono le schermate generate.
 
-Le sei schermate sono `01-oggi`, `02-nuovo-ordine`, `03-bacheca`, `04-avvisa`, `05-foglio`, `06-cliente`. La presentazione ne usa quattro (01, 02, 04, 06); la Bacheca e il foglio lavoro sono pronti se vuoi aggiungerli alle slide.
+La pagina «К оплате» (`07-da-incassare`) non esiste nel livello base: si genera con una build separata del livello completo, per raccontare cosa può fare l'app. Nei dati demo ci sono 2 ordini consegnati con un saldo da incassare (€12,50 e €30,00). Le altre sei schermate sono `01-oggi`, `02-nuovo-ordine`, `03-bacheca`, `04-avvisa`, `05-foglio`, `06-cliente`. La presentazione ne usa quattro (01, 02, 04, 06); la Bacheca e il foglio lavoro sono pronti se vuoi aggiungerli alle slide.
 
 Per cambiare un testo russo:
 - didascalie del video: `src/lib/demo/videoScenes.ts` (`SCENE_RU`);

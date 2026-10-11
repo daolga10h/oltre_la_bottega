@@ -16,6 +16,7 @@
     "demo:video": "tsx scripts/demo-video/run.ts",
     "demo:video:ru": "tsx scripts/demo-video/run.ts --lang=ru",
     "demo:screenshots": "tsx scripts/demo-screenshots/run.ts",
+    "demo:screenshots:pagamenti": "tsx scripts/demo-screenshots/run.ts --pagamenti",
     "presentazione:pdf": "tsx scripts/presentazione/pdf.ts"
   },
   "dependencies": {

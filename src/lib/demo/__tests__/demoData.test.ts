@@ -97,12 +97,17 @@ describe("buildDemoData — coerenza dei dati", () => {
     }
   })
 
-  it("gli ordini consegnati hanno data di consegna effettiva, saldo zero e un evento in cronologia", () => {
+  it("gli ordini consegnati hanno data di consegna effettiva e un evento in cronologia", () => {
     for (const o of ordini().filter((x) => x.order.status === "consegnato")) {
       expect(o.order.data_consegnato).not.toBeNull()
-      expect(o.order.saldo).toBe(0)
       expect(o.events.map((e) => e.event_type)).toEqual(["created", "status_change"])
     }
+  })
+
+  it("solo 2 ordini consegnati hanno ancora un saldo da incassare (pagina \"Da incassare\")", () => {
+    const daIncassare = ordini().filter((x) => x.order.status === "consegnato" && x.order.saldo > 0)
+    expect(daIncassare).toHaveLength(2)
+    expect(daIncassare.map((o) => o.order.saldo).sort((a, b) => a - b)).toEqual([12.5, 30])
   })
 
   it("gli ordini non consegnati non hanno data di consegna effettiva", () => {

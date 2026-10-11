@@ -60,7 +60,7 @@ export function leggiDemo() {
  * lì vengono coperte con valori inutilizzabili, così il server dello script non ha
  * mai in mano le chiavi vere.
  */
-export function ambienteApp(demo: ReturnType<typeof leggiDemo>): NodeJS.ProcessEnv {
+export function ambienteApp(demo: ReturnType<typeof leggiDemo>, piano: "base" | "completo" = "base"): NodeJS.ProcessEnv {
   const disattivata = "disattivata-nel-video-demo"
   return {
     ...process.env,
@@ -68,7 +68,7 @@ export function ambienteApp(demo: ReturnType<typeof leggiDemo>): NodeJS.ProcessE
     NEXT_TELEMETRY_DISABLED: "1",
     NEXT_PUBLIC_SUPABASE_URL: demo.url,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: demo.anon,
-    NEXT_PUBLIC_PLAN: "base",
+    NEXT_PUBLIC_PLAN: piano,
     SUPABASE_SERVICE_ROLE_KEY: disattivata,
     CRON_SECRET: disattivata,
     RESEND_API_KEY: disattivata,
