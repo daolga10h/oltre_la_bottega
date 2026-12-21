@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation"
 import Link from "next/link"
-import { LayoutDashboard, ShoppingBag, Users, Calendar, LayoutGrid, Star, Settings, Euro, ClipboardList } from "lucide-react"
+import { LayoutDashboard, ShoppingBag, Users, Calendar, LayoutGrid, Star, Settings, Euro, ClipboardList, TrendingUp } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { hasFeature, type Feature } from "@/lib/plan"
 
@@ -16,6 +16,7 @@ const mainLinks: NavItem[] = [
 
 const managementLinks: NavItem[] = [
   { href: "/agenda", label: "Agenda", icon: Calendar },
+  { href: "/funnel", label: "Funnel", icon: TrendingUp },
   { href: "/recensioni", label: "Recensioni", icon: Star },
   { href: "/pagamenti", label: "Da incassare", icon: Euro, feature: "da_incassare" },
   { href: "/riepilogo", label: "Riepilogo", icon: ClipboardList, feature: "riepilogo" },

@@ -62,3 +62,5 @@ demo-schema.sql
 
 # schermate per la presentazione generate da npm run demo:screenshots
 /presentazione-img/
+# PDF del quiz generati da npm run quiz:pdf
+/quiz-pdf/
