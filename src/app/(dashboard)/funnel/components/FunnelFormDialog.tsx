@@ -44,6 +44,8 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
     canale_ingresso: "",
     nuovo_cliente: false,
     cosa_cerca: "",
+    è_regalo: false,
+    occasione: "",
     budget_dichiarato: "",
     proposta_descrizione: "",
     oggetto_proposto: "nostro_oggetto",
@@ -128,7 +130,7 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
         canale_ingresso: form.canale_ingresso,
         nuovo_cliente: form.nuovo_cliente,
         cosa_cerca: form.cosa_cerca,
-        occasione: null,
+        occasione: form.è_regalo ? form.occasione || null : null,
         per_chi: null,
         budget_dichiarato: form.budget_dichiarato ? parseInt(form.budget_dichiarato) : null,
         proposta_descrizione: form.proposta_descrizione,
@@ -161,6 +163,8 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
         canale_ingresso: "",
         nuovo_cliente: false,
         cosa_cerca: "",
+        è_regalo: false,
+        occasione: "",
         budget_dichiarato: "",
         proposta_descrizione: "",
         oggetto_proposto: "nostro_oggetto",
@@ -303,6 +307,38 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
                 rows={3}
               />
             </div>
+
+            <div className="space-y-2">
+              <Label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={form.è_regalo}
+                  onChange={e => handleInputChange("è_regalo", e.target.checked)}
+                  className="rounded"
+                />
+                <span>È un regalo?</span>
+              </Label>
+            </div>
+
+            {form.è_regalo && (
+              <div className="space-y-2">
+                <Label htmlFor="occasione">Occasione regalo</Label>
+                <Select value={form.occasione} onValueChange={(v: string | null) => v && handleInputChange("occasione", v)}>
+                  <SelectTrigger id="occasione">
+                    <SelectValue placeholder="Seleziona l'occasione" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="laurea">Laurea</SelectItem>
+                    <SelectItem value="pensione">Pensione</SelectItem>
+                    <SelectItem value="matrimonio">Matrimonio</SelectItem>
+                    <SelectItem value="compleanno">Compleanno</SelectItem>
+                    <SelectItem value="anniversario">Anniversario</SelectItem>
+                    <SelectItem value="riconoscimento_aziendale">Riconoscimento aziendale</SelectItem>
+                    <SelectItem value="altro">Altro</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
 
             <div className="space-y-2">
               <Label htmlFor="budget_dichiarato">Budget dichiarato (€)</Label>
