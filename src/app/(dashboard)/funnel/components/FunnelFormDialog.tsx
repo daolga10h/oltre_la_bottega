@@ -44,7 +44,6 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
     canale_ingresso: "",
     nuovo_cliente: false,
     cosa_cerca: "",
-    occasione: "",
     budget_dichiarato: "",
     proposta_descrizione: "",
     oggetto_proposto: "nostro_oggetto",
@@ -129,7 +128,7 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
         canale_ingresso: form.canale_ingresso,
         nuovo_cliente: form.nuovo_cliente,
         cosa_cerca: form.cosa_cerca,
-        occasione: form.occasione || null,
+        occasione: null,
         per_chi: null,
         budget_dichiarato: form.budget_dichiarato ? parseInt(form.budget_dichiarato) : null,
         proposta_descrizione: form.proposta_descrizione,
@@ -162,7 +161,6 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
         canale_ingresso: "",
         nuovo_cliente: false,
         cosa_cerca: "",
-        occasione: "",
         budget_dichiarato: "",
         proposta_descrizione: "",
         oggetto_proposto: "nostro_oggetto",
@@ -303,16 +301,6 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
                 onChange={e => handleInputChange("cosa_cerca", e.target.value)}
                 placeholder="Es. Due targhe personalizzate, una in plexiglass color nero e una in legno"
                 rows={3}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="occasione">Occasione</Label>
-              <Input
-                id="occasione"
-                value={form.occasione}
-                onChange={e => handleInputChange("occasione", e.target.value)}
-                placeholder="Es. Regalo, azienda"
               />
             </div>
 
