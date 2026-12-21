@@ -45,7 +45,6 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
     nuovo_cliente: false,
     cosa_cerca: "",
     occasione: "",
-    per_chi: "",
     budget_dichiarato: "",
     proposta_descrizione: "",
     oggetto_proposto: "nostro_oggetto",
@@ -131,7 +130,7 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
         nuovo_cliente: form.nuovo_cliente,
         cosa_cerca: form.cosa_cerca,
         occasione: form.occasione || null,
-        per_chi: form.per_chi || null,
+        per_chi: null,
         budget_dichiarato: form.budget_dichiarato ? parseInt(form.budget_dichiarato) : null,
         proposta_descrizione: form.proposta_descrizione,
         oggetto_proposto: form.oggetto_proposto,
@@ -164,7 +163,6 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
         nuovo_cliente: false,
         cosa_cerca: "",
         occasione: "",
-        per_chi: "",
         budget_dichiarato: "",
         proposta_descrizione: "",
         oggetto_proposto: "nostro_oggetto",
@@ -308,25 +306,14 @@ export default function FunnelFormDialog({ open, onOpenChange, onSuccess }: Funn
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="occasione">Occasione</Label>
-                <Input
-                  id="occasione"
-                  value={form.occasione}
-                  onChange={e => handleInputChange("occasione", e.target.value)}
-                  placeholder="Es. Regalo, azienda"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="per_chi">Per chi?</Label>
-                <Input
-                  id="per_chi"
-                  value={form.per_chi}
-                  onChange={e => handleInputChange("per_chi", e.target.value)}
-                  placeholder="Es. Moglie, cliente"
-                />
-              </div>
+            <div className="space-y-2">
+              <Label htmlFor="occasione">Occasione</Label>
+              <Input
+                id="occasione"
+                value={form.occasione}
+                onChange={e => handleInputChange("occasione", e.target.value)}
+                placeholder="Es. Regalo, azienda"
+              />
             </div>
 
             <div className="space-y-2">
